@@ -1,0 +1,252 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Fredoka', sans-serif;
+}
+
+body{
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1b1b1b, #2f2f2f);
+    color: white;
+    padding: 30px;
+}
+
+h1{
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 30px;
+    color: #ffcb05;
+    text-shadow: 0 0 15px rgba(255, 203, 5, 0.8);
+    animation: aparecerTitulo 1s ease;
+}
+
+.formu{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.inputNom{
+    width: 350px;
+    max-width: 80%;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 1rem;
+    outline: none;
+    transition: 0.3s;
+}
+
+.inputNom::placeholder{
+    color: rgba(255,255,255,0.6);
+}
+
+.inputNom:focus{
+    box-shadow: 0 0 15px #ffcb05;
+}
+
+.PokeballBoton{
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.pokeball{
+    width: 55px;
+    transition: 0.5s;
+}
+
+.pokeball:hover{
+    transform: rotate(360deg) scale(1.15);
+}
+
+.divContenedor{
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.card{
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: all 0.35s ease;
+    animation: aparecerCard 0.6s ease;
+}
+
+.card:hover{
+    transform: translateY(-10px) scale(1.04);
+    box-shadow: 0 15px 35px rgba(255,203,5,0.3);
+}
+
+.card h2{
+    text-transform: capitalize;
+    color: #ffcb05;
+    margin-bottom: 10px;
+}
+
+.card img{
+    width: 130px;
+    height: 130px;
+    image-rendering: pixelated;
+    transition: 0.3s;
+}
+
+.card:hover img{
+    transform: scale(1.15);
+}
+
+.card p{
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+.blurFondo{
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(12px);
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal{
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 420px;
+    max-width: 90%;
+    background: #242424;
+    border-radius: 25px;
+    padding: 30px;
+    text-align: center;
+    z-index: 1000;
+    box-shadow: 0 0 30px rgba(255,203,5,0.4);
+    animation: aparecerModal 0.3s ease;
+}
+
+.modal h2{
+    text-transform: capitalize;
+    color: #ffcb05;
+    margin-bottom: 15px;
+}
+
+.modal img{
+    width: 180px;
+    image-rendering: pixelated;
+    margin-bottom: 15px;
+}
+
+.modal p{
+    margin: 10px 0;
+    font-size: 1rem;
+}
+
+.modal button{
+    margin-top: 20px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ffcb05;
+    color: #222;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.modal button:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ffcb05;
+}
+
+.loading,
+.error{
+    text-align: center;
+    margin-top: 30px;
+    font-size: 1.3rem;
+}
+
+.error{
+    color: #ff4d4d;
+}
+
+@keyframes aparecerTitulo{
+    from{
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerCard{
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+    }
+    to{
+        opacity: 1;
+    }
+}
+
+@keyframes aparecerModal{
+    from{
+        opacity: 0;
+        transform: translate(-50%, -60%) scale(0.8);
+    }
+    to{
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@media (max-width: 768px){
+
+    h1{
+        font-size: 2.5rem;
+    }
+
+    .formu{
+        flex-direction: column;
+    }
+
+    .inputNom{
+        width: 100%;
+    }
+
+    .modal{
+        width: 95%;
+    }
+
+    .card img{
+        width: 110px;
+        height: 110px;
+    }
+}
